@@ -18,7 +18,6 @@ describe('LoginComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [LoginComponent],
       providers: [SessionService],
       imports: [
         RouterTestingModule,

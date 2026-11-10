@@ -21,7 +21,6 @@ describe('MeComponent', () => {
   };
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [MeComponent],
       imports: [
         MatSnackBarModule,
         HttpClientModule,

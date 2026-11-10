@@ -10,7 +10,6 @@ describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [RouterTestingModule, HttpClientModule, MatToolbarModule],
-      declarations: [AppComponent],
     }).compileComponents();
   });
 
