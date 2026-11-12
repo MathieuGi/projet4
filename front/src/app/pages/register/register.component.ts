@@ -24,15 +24,15 @@ export class RegisterComponent {
     email: ['', [Validators.required, Validators.email]],
     firstName: [
       '',
-      [Validators.required, Validators.min(3), Validators.max(20)],
+      [Validators.required, Validators.minLength(3), Validators.maxLength(20)],
     ],
     lastName: [
       '',
-      [Validators.required, Validators.min(3), Validators.max(20)],
+      [Validators.required, Validators.minLength(3), Validators.maxLength(20)],
     ],
     password: [
       '',
-      [Validators.required, Validators.min(3), Validators.max(40)],
+      [Validators.required, Validators.minLength(3), Validators.maxLength(40)],
     ],
   });
 
