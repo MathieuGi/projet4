@@ -2,15 +2,33 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { expect, it, jest } from '@jest/globals';
 import { SessionService } from 'src/app/core/service/session.service';
 
-import { of } from 'rxjs';
+import { By } from '@angular/platform-browser';
+import { Router } from '@angular/router';
+import { of, throwError } from 'rxjs';
 import { LoginRequest } from 'src/app/core/models/loginRequest.interface';
+import { SessionInformation } from 'src/app/core/models/sessionInformation.interface';
 import { AuthService } from 'src/app/core/service/auth.service';
 import { LoginComponent } from './login.component';
+
+const sessionInfo: SessionInformation = {
+  id: 1,
+  token: 'token',
+  type: 'Barear',
+  firstName: 'firstname',
+  lastName: 'lastname',
+  admin: false,
+  username: 'email@test.fr',
+};
 
 describe('LoginComponent', () => {
   let component: LoginComponent;
   let fixture: ComponentFixture<LoginComponent>;
-  const authService = { login: jest.fn() };
+  const authService: Partial<AuthService> = {
+    login: (loginRequest: LoginRequest) => {
+      return of(sessionInfo);
+    },
+  };
+  const router = { navigate: jest.fn() };
 
   const valid: LoginRequest = { email: 'test@test.fr', password: 'password' };
 
@@ -19,6 +37,7 @@ describe('LoginComponent', () => {
       providers: [
         SessionService,
         { provide: AuthService, useValue: authService },
+        { provide: Router, useValue: router },
       ],
       imports: [LoginComponent],
     }).compileComponents();
@@ -61,15 +80,38 @@ describe('LoginComponent', () => {
   });
 
   describe('submit', () => {
-    beforeEach(() => {
-      component.form.setValue(valid);
-    });
-
     it('should call authService.login() with form value when submit', () => {
-      authService.login.mockReturnValue(of(undefined));
+      const loginSpy = jest.spyOn(authService, 'login');
+
+      component.form.setValue(valid);
       component.submit();
 
-      expect(authService.login).toHaveBeenCalledWith(valid);
+      expect(loginSpy).toHaveBeenCalledWith(valid);
+    });
+
+    it('should redirect to /sessions if login succeeds', () => {
+      component.form.setValue(valid);
+      component.submit();
+
+      expect(router.navigate).toHaveBeenCalledWith(['/sessions']);
+    });
+
+    it('should display an error if login fails', () => {
+      jest
+        .spyOn(authService, 'login')
+        .mockReturnValue(throwError(() => new Error()));
+
+      component.form.setValue(valid);
+      component.submit();
+      fixture.detectChanges();
+
+      const error = fixture.debugElement.query(
+        By.css('[data-testid="login-error"]'),
+      );
+
+      expect(component.onError).toBe(true);
+      expect(error).toBeTruthy();
+      expect(error.nativeElement.textContent).toContain('An error occurred');
     });
   });
 
