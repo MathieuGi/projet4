@@ -4,20 +4,25 @@
       <mat-card-title>
         <div fxLayout="row" fxLayoutAlign="space-between center">
           <div fxLayout="row" fxLayoutAlign="start center">
-            <button mat-icon-button (click)="back()">
+            <button mat-icon-button (click)="back()" data-testid="back-btn">
               <mat-icon>arrow_back</mat-icon>
             </button>
-            <h1>{{ session.name | titlecase }}</h1>
+            <h1 data-testid="session-name">{{ session.name | titlecase }}</h1>
           </div>
           <div>
             @if (isAdmin) {
-              <button mat-raised-button color="warn" (click)="delete()">
+              <button
+                mat-raised-button
+                color="warn"
+                (click)="delete()"
+                data-testid="delete-btn"
+              >
                 <mat-icon>delete</mat-icon>
                 <span class="ml1">Delete</span>
               </button>
             }
             @if (!isAdmin) {
-              <div>
+              <div data-testid="participation-btns">
                 @if (!isParticipate) {
                   <button
                     mat-raised-button
@@ -47,7 +52,7 @@
         <mat-card-subtitle>
           <div fxLayoutAlign="start center" class="ml3">
             <mat-icon> people </mat-icon>
-            <span class="ml1"
+            <span class="ml1" data-testid="teacher-name"
               >{{ teacher.firstName }} {{ teacher.lastName | uppercase }}</span
             >
           </div>
@@ -64,7 +69,9 @@
         <div class="my2" fxLayout="row" fxLayoutAlign="space-between center">
           <div fxLayoutAlign="start center">
             <mat-icon> group </mat-icon>
-            <span class="ml1">{{ session.users.length }} attendees</span>
+            <span class="ml1" data-testid="attendees-count"
+              >{{ session.users.length }} attendees</span
+            >
           </div>
           <div fxLayoutAlign="start center">
             <mat-icon> calendar_month </mat-icon>
