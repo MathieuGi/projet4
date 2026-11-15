@@ -130,7 +130,5 @@ describe('LoginComponent', () => {
       fixture.detectChanges();
       expect(submitBtn.disabled).toBe(true);
     });
-
-    it('should display an error message if login failed', () => {});
   });
 });
