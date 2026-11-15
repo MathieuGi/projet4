@@ -1,26 +1,26 @@
 import { provideHttpClient } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { beforeAll, expect, jest } from '@jest/globals';
+import { expect, jest } from '@jest/globals';
 import { SessionService } from 'src/app/core/service/session.service';
 import { SessionApiService } from '../../../../core/service/session-api.service';
 
-import { FormComponent } from './form.component';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { DebugElement, Injectable } from '@angular/core';
-import { Observable, of } from 'rxjs';
-import { Session } from 'src/app/core/models/session.interface';
-import { TEST_SESSIONS } from 'src/app/test-data/test-sessions';
+import { By } from '@angular/platform-browser';
 import {
   ActivatedRoute,
   convertToParamMap,
   provideRouter,
   Router,
 } from '@angular/router';
+import { Observable, of } from 'rxjs';
+import { Session } from 'src/app/core/models/session.interface';
 import { TeacherService } from 'src/app/core/service/teacher.service';
+import { TEST_SESSIONS } from 'src/app/test-data/test-sessions';
 import { TEST_TEACHERS } from 'src/app/test-data/test-teachers';
-import { provideHttpClientTesting } from '@angular/common/http/testing';
-import { By } from '@angular/platform-browser';
+import { FormComponent } from './form.component';
 
 @Injectable()
 class MockedSessionApiService extends SessionApiService {
@@ -50,9 +50,13 @@ describe('FormComponent', () => {
     },
   };
 
+  const mockSnackBar = {
+    open: jest.fn(),
+  };
+
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [FormComponent, MatSnackBarModule, NoopAnimationsModule],
+      imports: [FormComponent, NoopAnimationsModule],
       providers: [
         provideRouter([]),
         provideHttpClient(),
@@ -65,7 +69,9 @@ describe('FormComponent', () => {
           useValue: { snapshot: { paramMap: convertToParamMap({ id: '1' }) } },
         },
       ],
-    }).compileComponents();
+    })
+      .overrideProvider(MatSnackBar, { useValue: mockSnackBar })
+      .compileComponents();
 
     router = TestBed.inject(Router);
     sessionApiService = TestBed.inject(SessionApiService);

@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { expect, it, jest } from '@jest/globals';
 import { SessionService } from '../../../../core/service/session.service';
 
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
 import { of } from 'rxjs';
 import { Session } from 'src/app/core/models/session.interface';
@@ -34,6 +35,10 @@ describe('DetailComponent', () => {
     snapshot: { paramMap: convertToParamMap({ id: session.id!.toString() }) },
   };
 
+  const mockSnackBar = {
+    open: jest.fn(),
+  };
+
   const setup = (admin: boolean, users: number[] = []) => {
     mockSessionService.sessionInformation = { admin, id: USER_ID };
     session.users = users;
@@ -57,7 +62,9 @@ describe('DetailComponent', () => {
         { provide: Router, useValue: router },
         { provide: ActivatedRoute, useValue: route },
       ],
-    }).compileComponents();
+    })
+      .overrideProvider(MatSnackBar, { useValue: mockSnackBar })
+      .compileComponents();
   });
 
   describe('init', () => {
