@@ -34,7 +34,7 @@
   "devDependencies": {
     "@angular-builders/custom-webpack": "^21.1.0",
     "@angular-builders/jest": "^21.0.4",
-    "@angular-eslint/builder": "^20.3.0",
+    "@angular-eslint/builder": "^21.4.0",
     "@angular-eslint/eslint-plugin": "^20.3.0",
     "@angular-eslint/eslint-plugin-template": "^20.3.0",
     "@angular-eslint/schematics": "^20.3.0",
