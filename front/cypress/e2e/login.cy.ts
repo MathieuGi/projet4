@@ -1,5 +1,3 @@
-const apiLogin = `${Cypress.env('apiUrl')}/api/auth/login`;
-
 describe('Login spec', () => {
   it('Login successfull', () => {
     cy.visit('/login');
@@ -31,6 +29,37 @@ describe('Login spec', () => {
   });
 
   it('Get a token after login', () => {
-    cy.request('POST', apiLogin);
+    cy.intercept('POST', '/api/auth/login').as('login');
+    cy.intercept('GET', '/api/session', []).as('sessions');
+
+    cy.visit('/login');
+
+    cy.get('input[formControlName=email]').type('yoga@studio.com');
+    cy.get('input[formControlName=password]').type(`${'test!1234'}`);
+    cy.get('button[type="submit"]').click();
+
+    cy.wait('@login').then(({ request, response }) => {
+      expect(request.body).to.deep.equal({
+        email: 'yoga@studio.com',
+        password: 'test!1234',
+      });
+
+      expect(response, 'réponse de login').to.exist;
+      expect(response!.statusCode).to.eq(200);
+      expect(response!.body.token).to.be.a('string').and.not.be.empty;
+    });
+
+    cy.url().should('include', '/sessions');
+  });
+
+  it('should failed to access /sessions while not logged in', () => {
+    cy.visit('/sessions');
+    cy.url().should('include', '/login');
+  });
+
+  it('should access sessions pages after login as admin', () => {
+    cy.loginAs('admin');
+
+    cy.url().should('include', '/sessions');
   });
 });

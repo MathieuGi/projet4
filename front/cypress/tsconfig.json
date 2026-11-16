@@ -6,5 +6,6 @@
     "lib": ["es6", "dom"],
     "types": ["cypress", "node"]
   },
-  "include": ["../node_modules/cypress", "**/*.ts"]
+  "include": ["**/*.ts"],
+  "exclude": []
 }
