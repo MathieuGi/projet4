@@ -1,13 +1,13 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { expect, it, jest } from '@jest/globals';
-import { SessionService } from 'src/app/core/service/session.service';
 
 import { By } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { of, throwError } from 'rxjs';
-import { LoginRequest } from 'src/app/core/models/loginRequest.interface';
-import { SessionInformation } from 'src/app/core/models/sessionInformation.interface';
-import { AuthService } from 'src/app/core/service/auth.service';
+import { LoginRequest } from '../../core/models/loginRequest.interface';
+import { SessionInformation } from '../../core/models/sessionInformation.interface';
+import { AuthService } from '../../core/service/auth.service';
+import { SessionService } from '../../core/service/session.service';
 import { LoginComponent } from './login.component';
 
 const sessionInfo: SessionInformation = {

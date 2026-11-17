@@ -5,12 +5,12 @@ import { SessionService } from '../../../../core/service/session.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
 import { of } from 'rxjs';
-import { Session } from 'src/app/core/models/session.interface';
-import { Teacher } from 'src/app/core/models/teacher.interface';
-import { SessionApiService } from 'src/app/core/service/session-api.service';
-import { TeacherService } from 'src/app/core/service/teacher.service';
-import { TEST_SESSIONS } from 'src/app/test-data/test-sessions';
-import { TEST_TEACHERS } from 'src/app/test-data/test-teachers';
+import { Session } from '../../../../core/models/session.interface';
+import { Teacher } from '../../../../core/models/teacher.interface';
+import { SessionApiService } from '../../../../core/service/session-api.service';
+import { TeacherService } from '../../../../core/service/teacher.service';
+import { TEST_SESSIONS } from '../../../../test-data/test-sessions';
+import { TEST_TEACHERS } from '../../../../test-data/test-teachers';
 import { DetailComponent } from './detail.component';
 
 describe('DetailComponent', () => {

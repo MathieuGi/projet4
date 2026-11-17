@@ -3,7 +3,6 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { expect, jest } from '@jest/globals';
-import { SessionService } from 'src/app/core/service/session.service';
 import { SessionApiService } from '../../../../core/service/session-api.service';
 
 import { provideHttpClientTesting } from '@angular/common/http/testing';
@@ -16,10 +15,11 @@ import {
   Router,
 } from '@angular/router';
 import { Observable, of } from 'rxjs';
-import { Session } from 'src/app/core/models/session.interface';
-import { TeacherService } from 'src/app/core/service/teacher.service';
-import { TEST_SESSIONS } from 'src/app/test-data/test-sessions';
-import { TEST_TEACHERS } from 'src/app/test-data/test-teachers';
+import { Session } from '../../../../core/models/session.interface';
+import { SessionService } from '../../../../core/service/session.service';
+import { TeacherService } from '../../../../core/service/teacher.service';
+import { TEST_SESSIONS } from '../../../../test-data/test-sessions';
+import { TEST_TEACHERS } from '../../../../test-data/test-teachers';
 import { FormComponent } from './form.component';
 
 @Injectable()

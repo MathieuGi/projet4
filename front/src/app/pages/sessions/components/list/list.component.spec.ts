@@ -1,18 +1,18 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { DebugElement, Injectable } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
-import { expect } from '@jest/globals';
-import { SessionService } from 'src/app/core/service/session.service';
-import { ListComponent } from './list.component';
-import { SessionApiService } from 'src/app/core/service/session-api.service';
-import { Session } from 'src/app/core/models/session.interface';
-import { BehaviorSubject, Observable, of, Subject } from 'rxjs';
-import { DebugElement, inject, Injectable } from '@angular/core';
-import { provideHttpClientTesting } from '@angular/common/http/testing';
-import { provideHttpClient } from '@angular/common/http';
-import { provideRouter } from '@angular/router';
 import { By } from '@angular/platform-browser';
-import { TEST_SESSIONS } from 'src/app/test-data/test-sessions';
+import { provideRouter } from '@angular/router';
+import { expect } from '@jest/globals';
+import { BehaviorSubject, Observable } from 'rxjs';
+import { Session } from '../../../../core/models/session.interface';
+import { SessionApiService } from '../../../../core/service/session-api.service';
+import { SessionService } from '../../../../core/service/session.service';
+import { TEST_SESSIONS } from '../../../../test-data/test-sessions';
+import { ListComponent } from './list.component';
 
 @Injectable()
 class MockedSessionApiService extends SessionApiService {

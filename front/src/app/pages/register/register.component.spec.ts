@@ -3,8 +3,8 @@ import { expect, it, jest } from '@jest/globals';
 
 import { Router } from '@angular/router';
 import { of, throwError } from 'rxjs';
-import { RegisterRequest } from 'src/app/core/models/registerRequest.interface';
-import { AuthService } from 'src/app/core/service/auth.service';
+import { RegisterRequest } from '../../core/models/registerRequest.interface';
+import { AuthService } from '../../core/service/auth.service';
 import { RegisterComponent } from './register.component';
 
 describe('RegisterComponent', () => {
