@@ -7,6 +7,10 @@ export default defineConfig({
   fixturesFolder: 'cypress/fixtures',
   video: false,
   e2e: {
+    excludeSpecPattern: [
+      'cypress/e2e/1-getting-started/**',
+      'cypress/e2e/2-advanced-examples/**',
+    ],
     // We've imported your old cypress plugins here.
     // You may want to clean this up later by importing these.
     setupNodeEvents(on: any, config: any) {
