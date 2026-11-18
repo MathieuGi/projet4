@@ -5,7 +5,7 @@ import {
 } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { expect } from '@jest/globals';
-import { TEST_SESSION_INFORMATION } from 'src/app/test-data/test-session-information';
+import { TEST_SESSION_INFORMATION } from '../../test-data/test-session-information';
 import { LoginRequest } from '../models/loginRequest.interface';
 import { RegisterRequest } from '../models/registerRequest.interface';
 import { SessionInformation } from '../models/sessionInformation.interface';

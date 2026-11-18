@@ -6,7 +6,7 @@ import {
   HttpTestingController,
   provideHttpClientTesting,
 } from '@angular/common/http/testing';
-import { TEST_SESSIONS } from 'src/app/test-data/test-sessions';
+import { TEST_SESSIONS } from '../../test-data/test-sessions';
 import { SessionApiService } from './session-api.service';
 
 describe('SessionsService', () => {

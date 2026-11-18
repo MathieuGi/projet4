@@ -6,7 +6,7 @@ import {
   HttpTestingController,
   provideHttpClientTesting,
 } from '@angular/common/http/testing';
-import { TEST_TEACHERS } from 'src/app/test-data/test-teachers';
+import { TEST_TEACHERS } from '../../test-data/test-teachers';
 import { TeacherService } from './teacher.service';
 
 describe('TeacherService', () => {

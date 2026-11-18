@@ -6,9 +6,9 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
 import { expect, it, jest } from '@jest/globals';
 import { Observable, of } from 'rxjs';
-import { SessionService } from 'src/app/core/service/session.service';
-import { UserService } from 'src/app/core/service/user.service';
-import { USER } from 'src/app/test-data/test-user';
+import { SessionService } from '../../core/service/session.service';
+import { UserService } from '../../core/service/user.service';
+import { USER } from '../../test-data/test-user';
 import { MeComponent } from './me.component';
 
 @Injectable()

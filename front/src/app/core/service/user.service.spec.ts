@@ -6,7 +6,7 @@ import {
   HttpTestingController,
   provideHttpClientTesting,
 } from '@angular/common/http/testing';
-import { USER } from 'src/app/test-data/test-user';
+import { USER } from '../../test-data/test-user';
 import { UserService } from './user.service';
 
 describe('UserService', () => {
