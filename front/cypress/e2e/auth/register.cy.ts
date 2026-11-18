@@ -1,3 +1,12 @@
+import { faker } from '@faker-js/faker';
+
+const user = {
+  firstName: faker.person.firstName(),
+  lastName: faker.person.lastName(),
+  email: faker.internet.email(),
+  password: faker.internet.password({ length: 8 }),
+};
+
 describe('Register e2e', () => {
   beforeEach(() => {
     cy.visit('/register');
@@ -8,16 +17,16 @@ describe('Register e2e', () => {
 
     cy.get('@submit').should('be.disabled');
 
-    cy.get('input[formControlName="firstName"]').type('firstname');
+    cy.get('input[formControlName="firstName"]').type(user.firstName);
     cy.get('@submit').should('be.disabled');
 
-    cy.get('input[formControlName="lastName"]').type('lastname');
+    cy.get('input[formControlName="lastName"]').type(user.lastName);
     cy.get('@submit').should('be.disabled');
 
-    cy.get('input[formControlName="email"]').type('email@test.com');
+    cy.get('input[formControlName="email"]').type(user.email);
     cy.get('@submit').should('be.disabled');
 
-    cy.get('input[formControlName="password"]').type('password');
+    cy.get('input[formControlName="password"]').type(user.password);
     cy.get('@submit').should('not.be.disabled');
   });
 
@@ -27,10 +36,10 @@ describe('Register e2e', () => {
       body: {},
     }).as('register');
 
-    cy.get('input[formControlName="firstName"]').type('firstname');
-    cy.get('input[formControlName="lastName"]').type('lastname');
-    cy.get('input[formControlName="email"]').type('email@test.com');
-    cy.get('input[formControlName="password"]').type('pass');
+    cy.get('input[formControlName="firstName"]').type(user.firstName);
+    cy.get('input[formControlName="lastName"]').type(user.lastName);
+    cy.get('input[formControlName="email"]').type(user.email);
+    cy.get('input[formControlName="password"]').type(user.password);
 
     cy.get("button[type='submit']").click();
 
@@ -45,19 +54,14 @@ describe('Register e2e', () => {
       body: {},
     }).as('register');
 
-    cy.get('input[formControlName="firstName"]').type('firstname');
-    cy.get('input[formControlName="lastName"]').type('lastname');
-    cy.get('input[formControlName="email"]').type('email@test.com');
-    cy.get('input[formControlName="password"]').type('password');
+    cy.get('input[formControlName="firstName"]').type(user.firstName);
+    cy.get('input[formControlName="lastName"]').type(user.lastName);
+    cy.get('input[formControlName="email"]').type(user.email);
+    cy.get('input[formControlName="password"]').type(user.password);
 
     cy.get("button[type='submit']").click();
 
-    cy.wait('@register').its('request.body').should('deep.equal', {
-      email: 'email@test.com',
-      firstName: 'firstname',
-      lastName: 'lastname',
-      password: 'password',
-    });
+    cy.wait('@register').its('request.body').should('deep.equal', user);
 
     cy.url().should('include', '/login');
   });
