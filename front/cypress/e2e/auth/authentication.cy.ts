@@ -1,4 +1,4 @@
-describe('Login e2e', () => {
+describe('Login', () => {
   it('Login successfull', () => {
     cy.visit('/login');
 
@@ -61,5 +61,20 @@ describe('Login e2e', () => {
     cy.loginAs('admin');
 
     cy.url().should('include', '/sessions');
+  });
+});
+
+describe('Logout', () => {
+  it('should redirect to /login after clicking Logout button', () => {
+    cy.loginAs('user');
+
+    cy.get('[data-testid="navigation"]').contains('Logout').click();
+
+    cy.url().should('include', '/login');
+    cy.get('[data-testid="navigation"]').should('contain.text', 'Login');
+    cy.get('[data-testid="navigation"]').should('not.contain.text', 'Logout');
+
+    cy.visit('/sessions');
+    cy.url().should('include', '/login');
   });
 });
