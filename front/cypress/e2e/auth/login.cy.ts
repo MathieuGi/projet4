@@ -1,4 +1,4 @@
-describe('Login spec', () => {
+describe('Login e2e', () => {
   it('Login successfull', () => {
     cy.visit('/login');
 
