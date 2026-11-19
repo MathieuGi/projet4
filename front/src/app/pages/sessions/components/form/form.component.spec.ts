@@ -5,7 +5,10 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { expect, jest } from '@jest/globals';
 import { SessionApiService } from '../../../../core/service/session-api.service';
 
-import { provideHttpClientTesting } from '@angular/common/http/testing';
+import {
+  HttpTestingController,
+  provideHttpClientTesting,
+} from '@angular/common/http/testing';
 import { DebugElement, Injectable } from '@angular/core';
 import { By } from '@angular/platform-browser';
 import {
@@ -304,5 +307,67 @@ describe('FormComponent', () => {
       fixture.detectChanges();
       expect(submitButton.nativeElement.disabled).toBe(true);
     });
+  });
+});
+
+describe('integration ', () => {
+  let component: FormComponent;
+  let fixture: ComponentFixture<FormComponent>;
+
+  beforeEach(async () => {
+    const mockSessionService = {
+      sessionInformation: {
+        admin: true,
+      },
+    };
+
+    await TestBed.configureTestingModule({
+      imports: [FormComponent],
+      providers: [
+        provideRouter([]),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: SessionService, useValue: mockSessionService },
+      ],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(FormComponent);
+    component = fixture.componentInstance;
+
+    fixture.detectChanges();
+  });
+
+  it('should send POST request', () => {
+    const router = TestBed.inject(Router);
+    const http = TestBed.inject(HttpTestingController);
+    const navigateSpy = jest.spyOn(router, 'navigate').mockResolvedValue(true);
+    const form = component.sessionForm;
+
+    const teacherReq = http.expectOne({ method: 'GET', url: 'api/teacher' });
+
+    teacherReq.flush([{ id: 1, lastName: 'Lastname', firstName: 'Firstname' }]);
+
+    form!.setValue({
+      name: 'Session name',
+      date: new Date('2026-12-12'),
+      teacher_id: 1,
+      description: 'Lorem ipsum',
+    });
+
+    component.submit();
+
+    const sessionReq = http.expectOne({ method: 'POST', url: 'api/session' });
+
+    expect(sessionReq.request.body).toEqual({
+      name: 'Session name',
+      date: new Date('2026-12-12'),
+      teacher_id: 1,
+      description: 'Lorem ipsum',
+    });
+
+    sessionReq.flush(null);
+
+    expect(navigateSpy).toHaveBeenCalledWith(['sessions']);
+    http.verify();
   });
 });

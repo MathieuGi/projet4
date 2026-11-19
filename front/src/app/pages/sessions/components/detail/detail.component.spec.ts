@@ -2,8 +2,18 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { expect, it, jest } from '@jest/globals';
 import { SessionService } from '../../../../core/service/session.service';
 
+import { provideHttpClient } from '@angular/common/http';
+import {
+  HttpTestingController,
+  provideHttpClientTesting,
+} from '@angular/common/http/testing';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
+import {
+  ActivatedRoute,
+  convertToParamMap,
+  provideRouter,
+  Router,
+} from '@angular/router';
 import { of } from 'rxjs';
 import { Session } from '../../../../core/models/session.interface';
 import { Teacher } from '../../../../core/models/teacher.interface';
@@ -239,5 +249,124 @@ describe('DetailComponent', () => {
       expect(backSpy).toHaveBeenCalled();
       backSpy.mockRestore();
     });
+  });
+});
+
+describe('DetailComponent integration', () => {
+  let fixture: ComponentFixture<DetailComponent>;
+  let component: DetailComponent;
+  let http: HttpTestingController;
+
+  const sessionId = '42';
+  const userId = 7;
+
+  const mockTeacherService = {
+    detail: jest.fn().mockReturnValue(of(TEST_TEACHERS[0])),
+  };
+
+  const makeSession = (users: number[]): Session => ({
+    id: Number(sessionId),
+    name: 'Session test',
+    description: 'Description de test',
+    date: new Date('2026-11-19'),
+    teacher_id: 1,
+    users,
+  });
+
+  const createComponent = (users: number[]) => {
+    TestBed.inject(SessionService).logIn({
+      token: 'test-token',
+      type: 'Bearer',
+      id: userId,
+      username: 'test@example.com',
+      firstName: 'Test',
+      lastName: 'User',
+      admin: false,
+    });
+
+    fixture = TestBed.createComponent(DetailComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+
+    const initialRequest = http.expectOne({
+      method: 'GET',
+      url: `api/session/${sessionId}`,
+    });
+    initialRequest.flush(makeSession(users));
+    fixture.detectChanges();
+  };
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [DetailComponent],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideRouter([]),
+        {
+          provide: ActivatedRoute,
+          useValue: {
+            snapshot: {
+              paramMap: convertToParamMap({ id: sessionId }),
+            },
+          },
+        },
+        { provide: TeacherService, useValue: mockTeacherService },
+        { provide: MatSnackBar, useValue: { open: jest.fn() } },
+      ],
+    }).compileComponents();
+
+    http = TestBed.inject(HttpTestingController);
+  });
+
+  afterEach(() => {
+    http.verify();
+  });
+
+  it('sends the participation POST and refreshes the session', () => {
+    createComponent([]);
+
+    component.participate();
+
+    const participationRequest = http.expectOne({
+      method: 'POST',
+      url: `api/session/${sessionId}/participate/me`,
+    });
+    expect(participationRequest.request.body).toBeNull();
+    participationRequest.flush(null);
+
+    const refreshRequest = http.expectOne({
+      method: 'GET',
+      url: `api/session/${sessionId}`,
+    });
+    refreshRequest.flush(makeSession([userId]));
+
+    fixture.detectChanges();
+
+    expect(component.session?.users).toEqual([userId]);
+    expect(component.isParticipate).toBe(true);
+  });
+
+  it('sends the unparticipation DELETE and refreshes the session', () => {
+    createComponent([userId]);
+
+    component.unParticipate();
+
+    const unparticipationRequest = http.expectOne({
+      method: 'DELETE',
+      url: `api/session/${sessionId}/participate/me`,
+    });
+    unparticipationRequest.flush(null);
+
+    const refreshRequest = http.expectOne({
+      method: 'GET',
+      url: `api/session/${sessionId}`,
+    });
+    refreshRequest.flush(makeSession([]));
+
+    fixture.detectChanges();
+
+    expect(component.session?.users).toEqual([]);
+    expect(component.isParticipate).toBe(false);
   });
 });
