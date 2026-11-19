@@ -1,16 +1,22 @@
 <div class="app">
-  <mat-toolbar color="primary" fxLayout="row" fxLayoutAlign="space-between center">
-    <span>Yoga app</span>
+  <mat-toolbar
+    color="primary"
+    fxLayout="row"
+    fxLayoutAlign="space-between center"
+  >
+    <span data-testid="title">Yoga app</span>
     @if ($isLogged() | async) {
-      <div>
+      <div data-testid="navigation">
         <span routerLink="sessions" class="link">Sessions</span>
         <span routerLink="me" class="link">Account</span>
         <span (click)="logout()" class="link">Logout</span>
       </div>
     } @else {
-      <div>
-        <a  routerLink="/login" routerLinkActive="active" class="link">Login</a>
-        <a routerLink="/register" routerLinkActive="active" class="link">Register</a>
+      <div data-testid="navigation">
+        <a routerLink="/login" routerLinkActive="active" class="link">Login</a>
+        <a routerLink="/register" routerLinkActive="active" class="link"
+          >Register</a
+        >
       </div>
     }
   </mat-toolbar>

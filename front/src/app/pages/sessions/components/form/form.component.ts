@@ -1,16 +1,16 @@
+import { CommonModule } from '@angular/common';
 import { Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router } from '@angular/router';
+import { Observable, take } from 'rxjs';
+import { Session } from '../../../../core/models/session.interface';
+import { Teacher } from '../../../../core/models/teacher.interface';
+import { SessionApiService } from '../../../../core/service/session-api.service';
 import { SessionService } from '../../../../core/service/session.service';
 import { TeacherService } from '../../../../core/service/teacher.service';
-import { Session } from '../../../../core/models/session.interface';
-import { SessionApiService } from '../../../../core/service/session-api.service';
 import { MaterialModule } from '../../../../shared/material.module';
-import { CommonModule } from '@angular/common';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Observable, take } from 'rxjs';
-import { Teacher } from 'src/app/core/models/teacher.interface';
 
 @Component({
   selector: 'app-form',

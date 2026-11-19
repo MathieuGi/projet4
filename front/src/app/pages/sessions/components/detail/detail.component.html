@@ -4,28 +4,41 @@
       <mat-card-title>
         <div fxLayout="row" fxLayoutAlign="space-between center">
           <div fxLayout="row" fxLayoutAlign="start center">
-            <button mat-icon-button (click)="back()">
+            <button mat-icon-button (click)="back()" data-testid="back-btn">
               <mat-icon>arrow_back</mat-icon>
             </button>
-            <h1>{{session.name | titlecase}}</h1>
+            <h1 data-testid="session-name">{{ session.name | titlecase }}</h1>
           </div>
           <div>
             @if (isAdmin) {
-              <button mat-raised-button color="warn" (click)="delete()">
+              <button
+                mat-raised-button
+                color="warn"
+                (click)="delete()"
+                data-testid="delete-btn"
+              >
                 <mat-icon>delete</mat-icon>
                 <span class="ml1">Delete</span>
               </button>
             }
             @if (!isAdmin) {
-              <div>
+              <div data-testid="participation-btns">
                 @if (!isParticipate) {
-                  <button mat-raised-button color="primary" (click)="participate()">
+                  <button
+                    mat-raised-button
+                    color="primary"
+                    (click)="participate()"
+                  >
                     <mat-icon>person_add</mat-icon>
                     <span class="ml1">Participate</span>
                   </button>
                 }
                 @if (isParticipate) {
-                  <button mat-raised-button color="warn" (click)="unParticipate()">
+                  <button
+                    mat-raised-button
+                    color="warn"
+                    (click)="unParticipate()"
+                  >
                     <mat-icon>person_remove</mat-icon>
                     <span class="ml1">Do not participate</span>
                   </button>
@@ -38,41 +51,52 @@
       @if (teacher) {
         <mat-card-subtitle>
           <div fxLayoutAlign="start center" class="ml3">
-            <mat-icon>
-              people
-            </mat-icon>
-            <span class="ml1">{{ teacher.firstName }} {{ teacher.lastName | uppercase }}</span>
+            <mat-icon> people </mat-icon>
+            <span class="ml1" data-testid="teacher-name"
+              >{{ teacher.firstName }} {{ teacher.lastName | uppercase }}</span
+            >
           </div>
         </mat-card-subtitle>
       }
       <div mat-card-image fxLayoutAlign="center center">
-        <img class="picture" src="../../../../../assets/sessions.png" alt="Yoga session">
+        <img
+          class="picture"
+          src="../../../../../assets/sessions.png"
+          alt="Yoga session"
+        />
       </div>
       <mat-card-content>
         <div class="my2" fxLayout="row" fxLayoutAlign="space-between center">
           <div fxLayoutAlign="start center">
-            <mat-icon>
-              group
-            </mat-icon>
-            <span class="ml1">{{ session.users.length }} attendees</span>
+            <mat-icon> group </mat-icon>
+            <span class="ml1" data-testid="attendees-count"
+              >{{ session.users.length }} attendees</span
+            >
           </div>
           <div fxLayoutAlign="start center">
-            <mat-icon>
-              calendar_month
-            </mat-icon>
-            <span class="ml1">{{ session.date | date: 'longDate'}}</span>
+            <mat-icon> calendar_month </mat-icon>
+            <span class="ml1">{{ session.date | date: "longDate" }}</span>
           </div>
         </div>
         <div class="description">
           <p>Description:</p>
           {{ session.description }}
-          <br>
+          <br />
+        </div>
+        <div
+          class="date"
+          class="my2"
+          fxLayout="row"
+          fxLayoutAlign="space-between center"
+        >
+          <div class="created">
+            <i>Create at: </i> {{ session.createdAt | date: "longDate" }}
           </div>
-          <div class="date" class="my2" fxLayout="row" fxLayoutAlign="space-between center">
-            <div class="created"><i>Create at: </i> {{ session.createdAt| date: 'longDate'}}</div>
-            <div class="updated"><i>Last update: </i> {{ session.updatedAt| date: 'longDate'}}</div>
+          <div class="updated">
+            <i>Last update: </i> {{ session.updatedAt | date: "longDate" }}
           </div>
-        </mat-card-content>
-      </mat-card>
-    }
-  </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  }
+</div>

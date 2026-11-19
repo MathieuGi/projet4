@@ -1,13 +1,13 @@
 import { Component, DestroyRef, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { SessionInformation } from 'src/app/core/models/sessionInformation.interface';
-import { SessionService } from 'src/app/core/service/session.service';
-import { LoginRequest } from '../../core/models/loginRequest.interface';
-import { AuthService } from '../../core/service/auth.service';
-import { MaterialModule } from '../../shared/material.module';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { take } from 'rxjs';
+import { LoginRequest } from '../../core/models/loginRequest.interface';
+import { SessionInformation } from '../../core/models/sessionInformation.interface';
+import { AuthService } from '../../core/service/auth.service';
+import { SessionService } from '../../core/service/session.service';
+import { MaterialModule } from '../../shared/material.module';
 
 @Component({
   selector: 'app-login',
