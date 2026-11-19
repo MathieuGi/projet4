@@ -3,11 +3,8 @@ package com.openclassrooms.starterjwt.controllers;
 
 import com.openclassrooms.starterjwt.dto.ErrorResponse;
 import com.openclassrooms.starterjwt.dto.SessionDto;
-import com.openclassrooms.starterjwt.mapper.SessionMapper;
-import com.openclassrooms.starterjwt.models.Session;
 import com.openclassrooms.starterjwt.payload.response.MessageResponse;
 import com.openclassrooms.starterjwt.services.SessionService;
-import com.openclassrooms.starterjwt.services.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
@@ -23,33 +20,31 @@ import java.util.List;
 @Log4j2
 @RequiredArgsConstructor
 public class SessionController {
-    private final SessionMapper sessionMapper;
     private final SessionService sessionService;
-    private final UserService userService;
 
     @GetMapping("/{id}")
     @NumberFormat
     public ResponseEntity<SessionDto> findById(@PathVariable("id") String id) {
-        Session session = this.sessionService.getById(Long.valueOf(id));
-        return ResponseEntity.ok(this.sessionMapper.toDto(session));
+        SessionDto sessionDto = this.sessionService.getById(Long.valueOf(id));
+        return ResponseEntity.ok(sessionDto);
     }
 
     @GetMapping()
     public ResponseEntity<List<SessionDto>> findAll() {
-        List<Session> sessions = this.sessionService.findAll();
-        return ResponseEntity.ok(this.sessionMapper.toDto(sessions));
+        List<SessionDto> sessionsDto = this.sessionService.findAll();
+        return ResponseEntity.ok(sessionsDto);
     }
 
     @PostMapping()
     public ResponseEntity<SessionDto> create(@Valid @RequestBody SessionDto sessionDto) {
-        Session session = this.sessionService.create(this.sessionMapper.toEntity(sessionDto));
-        return ResponseEntity.ok().body(this.sessionMapper.toDto(session));
+        SessionDto savedSessionDto = this.sessionService.create(sessionDto);
+        return ResponseEntity.ok().body(savedSessionDto);
     }
 
     @PutMapping("{id}")
     public ResponseEntity<SessionDto> update(@PathVariable("id") String id, @Valid @RequestBody SessionDto sessionDto) {
-        Session session = this.sessionService.update(Long.parseLong(id), this.sessionMapper.toEntity(sessionDto));
-        return ResponseEntity.ok(this.sessionMapper.toDto(session));
+        SessionDto savedSessionDto = this.sessionService.update(Long.parseLong(id), sessionDto);
+        return ResponseEntity.ok().body(savedSessionDto);
     }
 
     @DeleteMapping("{id}")
@@ -61,13 +56,13 @@ public class SessionController {
 
     @PostMapping("{id}/participate/me")
     public ResponseEntity<MessageResponse> participate(@PathVariable("id") String id) {
-        this.sessionService.participate(Long.parseLong(id), userService.me());
+        this.sessionService.participate(Long.parseLong(id));
         return ResponseEntity.ok(new MessageResponse("You have been registered for this session"));
     }
 
     @DeleteMapping("{id}/participate/me")
     public ResponseEntity<MessageResponse> noLongerParticipate(@PathVariable("id") String id) {
-        this.sessionService.noLongerParticipate(Long.parseLong(id), userService.me());
+        this.sessionService.noLongerParticipate(Long.parseLong(id));
         return ResponseEntity.ok(new MessageResponse("You have been unregistered for this session"));
     }
 

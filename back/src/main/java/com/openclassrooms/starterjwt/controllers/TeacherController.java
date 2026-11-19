@@ -2,8 +2,6 @@ package com.openclassrooms.starterjwt.controllers;
 
 import com.openclassrooms.starterjwt.dto.ErrorResponse;
 import com.openclassrooms.starterjwt.dto.TeacherDto;
-import com.openclassrooms.starterjwt.mapper.TeacherMapper;
-import com.openclassrooms.starterjwt.models.Teacher;
 import com.openclassrooms.starterjwt.services.TeacherService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -16,19 +14,19 @@ import java.util.List;
 @RequestMapping("/api/teacher")
 @RequiredArgsConstructor
 public class TeacherController {
-    private final TeacherMapper teacherMapper;
     private final TeacherService teacherService;
 
     @GetMapping("/{id}")
     public ResponseEntity<TeacherDto> findById(@PathVariable("id") String id) {
-        Teacher teacher = this.teacherService.findById(Long.valueOf(id));
-        return ResponseEntity.ok(this.teacherMapper.toDto(teacher));
+        TeacherDto teacherDto = this.teacherService.findById(Long.valueOf(id));
+        return ResponseEntity.ok(teacherDto);
     }
+
 
     @GetMapping()
     public ResponseEntity<List<TeacherDto>> findAll() {
-        List<Teacher> teachers = this.teacherService.findAll();
-        return ResponseEntity.ok(this.teacherMapper.toDto(teachers));
+        List<TeacherDto> teachersDto = this.teacherService.findAll();
+        return ResponseEntity.ok(teachersDto);
     }
 
     @ResponseStatus(HttpStatus.BAD_REQUEST)

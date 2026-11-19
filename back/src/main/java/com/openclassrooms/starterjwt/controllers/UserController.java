@@ -2,8 +2,6 @@ package com.openclassrooms.starterjwt.controllers;
 
 import com.openclassrooms.starterjwt.dto.ErrorResponse;
 import com.openclassrooms.starterjwt.dto.UserDto;
-import com.openclassrooms.starterjwt.mapper.UserMapper;
-import com.openclassrooms.starterjwt.models.User;
 import com.openclassrooms.starterjwt.payload.response.MessageResponse;
 import com.openclassrooms.starterjwt.services.UserService;
 import lombok.RequiredArgsConstructor;
@@ -15,13 +13,12 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/user")
 @RequiredArgsConstructor
 public class UserController {
-    private final UserMapper userMapper;
     private final UserService userService;
 
     @GetMapping("/{id}")
     public ResponseEntity<UserDto> findById(@PathVariable("id") String id) {
-        User user = this.userService.findById(Long.valueOf(id));
-        return ResponseEntity.ok(this.userMapper.toDto(user));
+        UserDto userDto = this.userService.findById(Long.valueOf(id));
+        return ResponseEntity.ok(userDto);
     }
 
     @DeleteMapping("{id}")
