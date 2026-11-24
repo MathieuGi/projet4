@@ -23,6 +23,10 @@ public class SessionService {
     private final UserService userService;
     private final SessionMapper sessionMapper;
 
+    public int add(int a, int b) {
+        return a + b;
+    }
+
     @Transactional
     public SessionDto create(SessionDto sessionDto) {
         Session session = this.sessionMapper.toEntity(sessionDto);
