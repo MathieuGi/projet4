@@ -15,6 +15,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Objects;
@@ -65,6 +66,7 @@ public class UserService {
                 "This user doesn't exist"));
     }
 
+    @Transactional
     public void save(SignupRequest signupRequest, String encodedPassword) {
         if (userRepository.existsByEmail(signupRequest.getEmail())) {
             throw new EntityExistsException("This email already exists");
