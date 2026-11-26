@@ -37,6 +37,7 @@ class TeacherServiceTest {
     @DisplayName("FindAll should call teacherRepository.findAll() and return a list of teacher Dto")
     @Test
     void findAll_shouldReturnMappedDtos() {
+        // Given
         List<Teacher> teachers = List.of(new Teacher(),
                 new Teacher());
         List<TeacherDto> dtos = List.of(new TeacherDto(), new TeacherDto());
@@ -44,8 +45,10 @@ class TeacherServiceTest {
         when(teacherRepository.findAll()).thenReturn(teachers);
         when(teacherMapper.toDto(teachers)).thenReturn(dtos);
 
+        // When
         List<TeacherDto> result = teacherService.findAll();
 
+        // Then
         assertThat(result).isEqualTo(dtos);
         verify(teacherRepository, times(1)).findAll();
     }
