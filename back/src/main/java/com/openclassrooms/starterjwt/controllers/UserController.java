@@ -22,9 +22,9 @@ public class UserController {
     }
 
     @DeleteMapping("{id}")
-    public ResponseEntity<MessageResponse> save(@PathVariable("id") String id) {
+    public ResponseEntity<MessageResponse> delete(@PathVariable("id") String id) {
         this.userService.delete(Long.valueOf(id));
-        return ResponseEntity.ok(new MessageResponse("User successfully created"));
+        return ResponseEntity.ok(new MessageResponse("User successfully deleted"));
     }
 
     @ResponseStatus(HttpStatus.BAD_REQUEST)

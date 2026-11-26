@@ -12,8 +12,7 @@ import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.transaction.annotation.Transactional;
 import org.testcontainers.containers.MySQLContainer;
 
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -48,5 +47,9 @@ public abstract class AbstractIntegrationTest {
 
     protected ResultActions getJson(String url) throws Exception {
         return mockMvc.perform(get(url).contentType(MediaType.APPLICATION_JSON));
+    }
+
+    protected ResultActions deleteJson(String url) throws Exception {
+        return mockMvc.perform(delete(url).contentType(MediaType.APPLICATION_JSON));
     }
 }
