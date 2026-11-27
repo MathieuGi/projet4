@@ -45,6 +45,12 @@ public abstract class AbstractIntegrationTest {
                 .content(objectMapper.writeValueAsString(body)));
     }
 
+    protected ResultActions putJson(String url, Object body) throws Exception {
+        return mockMvc.perform(put(url)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(body)));
+    }
+
     protected ResultActions getJson(String url) throws Exception {
         return mockMvc.perform(get(url).contentType(MediaType.APPLICATION_JSON));
     }
