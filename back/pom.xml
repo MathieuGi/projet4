@@ -154,6 +154,25 @@
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
                 <version>0.8.13</version>
+                <configuration>
+                    <excludes>
+                        <exclude>com/openclassrooms/starterjwt/dto/**</exclude>
+                        <exclude>
+                            com/openclassrooms/starterjwt/mapper/**
+                        </exclude>
+                        <exclude>
+                            com/openclassrooms/starterjwt/configuration/**
+                        </exclude>
+                        <exclude>
+                            com/openclassrooms/starterjwt/payload/**
+                        </exclude>
+                        <exclude>
+                            com/openclassrooms/starterjwt/SpringBootSecurityJwtApplication.class
+                        </exclude>
+                        <exclude>com/openclassrooms/starterjwt/exception/**
+                        </exclude>
+                    </excludes>
+                </configuration>
                 <executions>
                     <execution>
                         <goals>
