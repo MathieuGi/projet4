@@ -6,43 +6,91 @@ This project was generated using [Angular CLI](https://github.com/angular/angula
 
 Git clone:
 
-> git clone https://github.com/OpenClassrooms-Student-Center/P5-Full-Stack-testing
+```bash
+git clone https://github.com/OpenClassrooms-Student-Center/P5-Full-Stack-testing
+```
 
 Go inside folder:
 
-> cd yoga
+```bash
+cd yoga
+```
 
 Install dependencies:
 
-> npm install
+```bash
+npm install
+```
 
-Launch Front-end:
+Launch the front-end:
 
-> npm run start;
+```bash
+npm run start
+```
 
+The application is then available at `http://localhost:4200`.
 
-### Test
+## Tests
 
-#### E2E
+### Unit tests with Jest
 
-Launching e2e test:
+Launch all unit tests:
 
-> npm run e2e
+```bash
+npm run test
+```
 
-Generate coverage report (you should launch e2e test before):
+Launch the unit tests in watch mode:
 
-> npm run e2e:coverage
+```bash
+npm run test:watch
+```
 
-Report is available here:
+Generate the unit test coverage report:
 
-> front/coverage/lcov-report/index.html
+```bash
+npm run test:coverage
+```
 
-#### Unitary test
+The Jest coverage report is available here:
 
-Launching test:
+```text
+coverage/jest/lcov-report/index.html
+```
 
-> npm run test
+The global Jest coverage threshold is set to at least 80% for statements.
 
-for following change:
+### E2E tests with Cypress
 
-> npm run test:watch
+Launch the E2E tests in interactive mode:
+
+```bash
+npm run e2e
+```
+
+Launch the E2E tests in headless mode:
+
+```bash
+npm run e2e:ci
+```
+
+You can also launch Cypress directly:
+
+```bash
+npm run cypress:open
+npm run cypress:run
+```
+
+The Angular server and coverage instrumentation are started automatically for the E2E tests.
+
+After running the E2E tests, generate the coverage report:
+
+```bash
+npm run e2e:coverage
+```
+
+The E2E coverage report is available here:
+
+```text
+coverage/lcov-report/index.html
+```

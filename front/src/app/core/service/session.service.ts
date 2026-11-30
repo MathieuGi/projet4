@@ -3,11 +3,10 @@ import { BehaviorSubject, Observable } from 'rxjs';
 import { SessionInformation } from '../models/sessionInformation.interface';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class SessionService {
-
-  public isLogged = false;
+  public isLogged: boolean = false;
   public sessionInformation: SessionInformation | undefined;
 
   private isLoggedSubject = new BehaviorSubject<boolean>(this.isLogged);

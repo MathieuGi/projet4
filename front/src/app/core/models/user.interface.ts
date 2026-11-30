@@ -4,7 +4,7 @@ export interface User {
   lastName: string;
   firstName: string;
   admin: boolean;
-  password: string;
+  password?: string;
   createdAt: Date;
   updatedAt?: Date;
 }

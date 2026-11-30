@@ -1,135 +1,160 @@
-# Yoga App !
+# Yoga App
 
-Backend de l'application Yoga App !.
+Application de réservation de cours de yoga composée d'une API Spring Boot,
+d'une interface Angular et de tests end-to-end Cypress.
 
+## Prérequis
 
-## Configuration du back
+- Java 21 et Maven 3.9.3 ou supérieur
+- Docker Desktop avec Docker Compose (base MySQL et tests d'intégration)
+- Node.js 22.12 ou supérieur et npm
+- Google Chrome pour les tests E2E en mode headless
 
-    - name: back
-    - port: 8080
+## Installation et démarrage
 
-## Pré-requis pour le bon fonctionnement du back :
+Depuis la racine du dépôt, installer les dépendances du front :
 
-    -> JDK 21
-    -> Docker
-    -> Docker Compose
-    -> Maven 3.9.3 (https://archive.apache.org/dist/maven/maven-3/3.9.3/binaries/) ou plus
-
-## Démarrage du back
-Pour démarrer le back, il :
-- démarrer Docker-Desktop sur votre poste de travail local.
-- lancer une console, se placer à la racine du projet et exécuter la commande Maven :
+```shell
+cd front
+npm ci
 ```
+
+Dans un premier terminal, démarrer l'API depuis `back`. Spring Boot démarre
+également la base MySQL définie dans `back/compose.yaml` (les paramètres sont
+lus depuis `back/.env`).
+
+```shell
+cd back
 mvn spring-boot:run
 ```
-Cette commande va :
-- initialiser le container Docker qui contient la base de données
-- lancer l'application back et le connecter à la base de données précédemment créée
 
-Les traces logs devraient ressemblées à ceci :
-```
-  .   ____          _            __ _ _
- /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
-( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
- \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
-  '  |____| .__|_| |_|_| |_\__, | / / / /
- =========|_|==============|___/=/_/_/_/
+Dans un second terminal, démarrer l'interface :
 
- :: Spring Boot ::                (v3.5.5)
-
-[back] [           main] c.o.s.SpringBootSecurityJwtApplication   : Starting SpringBootSecurityJwtApplication using Java 21.0.3 with PID 15152
-[back] [           main] c.o.s.SpringBootSecurityJwtApplication   : No active profile set, falling back to 1 default profile: "default"
-[back] [           main] .s.b.d.c.l.DockerComposeLifecycleManager : Using Docker Compose file E:\dev\workspaces\missionOC\projet-p4\back\compose.yaml
-[back] [utReader-stderr] o.s.boot.docker.compose.core.DockerCli   :  Container back_mysql  Created
-[back] [utReader-stderr] o.s.boot.docker.compose.core.DockerCli   :  Container back_mysql  Starting
-[back] [utReader-stderr] o.s.boot.docker.compose.core.DockerCli   :  Container back_mysql  Started
-[back] [utReader-stderr] o.s.boot.docker.compose.core.DockerCli   :  Container back_mysql  Waiting
-[back] [utReader-stderr] o.s.boot.docker.compose.core.DockerCli   :  Container back_mysql  Healthy
-[back] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-[back] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 58 ms. Found 3 JPA repository interfaces.
-[back] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
-[back] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-[back] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.44]
-[back] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
-[back] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1360 ms
-[back] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
-[back] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.26.Final
-[back] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
-[back] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-[back] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-[back] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@16cb6f51
-[back] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-[back] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
-	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
-	Database driver: undefined/unknown
-	Database version: 9.1
-	Autocommit mode: undefined/unknown
-	Isolation level: undefined/unknown
-	Minimum pool size: undefined/unknown
-	Maximum pool size: undefined/unknown
-[back] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-[back] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-[back] [           main] eAuthenticationProviderManagerConfigurer : Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
-[back] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
-[back] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-[back] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
-[back] [           main] c.o.s.SpringBootSecurityJwtApplication   : Started SpringBootSecurityJwtApplication in 10.354 seconds (process running for 11.197)
+```shell
+cd front
+npm start
 ```
 
-Sur Docker-Desktop, vous devriez voir apparaître un container MySQL qui correspond au projet.
+L'application est disponible à l'adresse <http://localhost:4200> et l'API
+sur <http://localhost:8080>. Le serveur Angular utilise `front/proxy.conf.json`
+pour transmettre les appels API.
 
-![1-docker-desktop](pictures/1-docker-desktop.png)
+### Compte de démonstration
 
-Vous pouvez vous connecter à la base de données et vérifier que la table ```USERS``` a été créée.
-Pour cela, cliquez sur le lien `back_mysql` ce qui vous amènera sur la vue complète de la base de données.
-Dans l'onglet ```Exec```, il faut :
+Vous pouvez vous connecter à la base de données et vérifier que la table
+```USERS``` a été créée.
+Pour cela, cliquez sur le lien `back_mysql` ce qui vous amènera sur la vue
+complète de la base de données.
+
+Après le démarrage de l'API, l'utilisateur administrateur peut être créé dans la
+base `test`, dans l'onglet ```Exec```, il faut :
 
 1. se connecter à la base de données. Tapez la commande ci-dessous
-
     ```
     mysql -u user_test -p
     ```
    L'invite de commande demandera le mot de passe. Il est : ```test_password```.
-
-
-2. Se connecter au schéma de base de données `test`. Dans l'invite de commande, tapez la commande ci-dessous :
-
+2. Se connecter au schéma de base de données `test`. Dans l'invite de commande,
+   tapez la commande ci-dessous :
     ```
     use test;
     ```
-
-3. Copier le contenu du fichier `ressources/sql/insert_user.sql` et l'exécuter dans l'invite de commande :
-
+3. Ajouter l'admin :
+    ```sql
+    INSERT INTO users(first_name, last_name, admin, email, password)
+    VALUES ('Admin', 'Admin', true, 'yoga@studio.com',
+            '$2a$10$.Hsa/ZjUVaHqi0tp9xieMeewrnZxrZ5pQRzddUXE/WjDu2ZThe6Iq');
     ```
-    INSERT INTO users(first_name, last_name, admin, email, password) VALUES ('Admin', 'Admin', true, 'yoga@studio.com', '$2a$10$.Hsa/ZjUVaHqi0tp9xieMeewrnZxrZ5pQRzddUXE/WjDu2ZThe6Iq');
-    ```
-   
-3. Vérifier le contenu de la table `users`.
 
-    ```
-    select * from users;
-    ```
-   Le résultat devrait afficher les données de l'utilisateur inséré précédemment.
-   
-   Ce script crée l'utilisateur admin par défaut :
+Identifiants : `yoga@studio.com` / `test!1234`.
 
-   - login: yoga@studio.com
-   - password: test!1234
+## Tests
 
-La capture d'écran ci-dessous résume les étapes précédentes :
+### Frontend : tests unitaires
 
-![2-docker-desktop-bdd](pictures/2-docker-desktop-bdd.png)
+Depuis `front` :
 
+```shell
+npm run test
+```
+
+### Backend : tests unitaires et d'intégration
+
+Depuis `back`, exécuter les tests unitaires :
+
+```shell
+mvn test
+```
+
+Les tests d'intégration utilisent Testcontainers et requièrent Docker. Pour
+exécuter les tests unitaires et d'intégration :
+
+```shell
+mvn verify
+```
+
+### Tests end-to-end
+
+Démarrer l'API dans un terminal (`cd back`, puis `mvn spring-boot:run`). Depuis
+`front`, Cypress démarre le serveur Angular pour exécuter les scénarios :
+
+```shell
+npm run e2e:ci
+```
+
+Pour ouvrir Cypress en mode interactif :
+
+```shell
+npm run e2e
+```
+
+## Couverture de code
+
+Le critère attendu est **au moins 80 % pour chacun des indicateurs de
+couverture** (instructions/statements, branches, fonctions/méthodes et lignes),
+sur le front comme sur le back. Il faut vérifier chaque colonne du rapport, pas
+seulement la couverture globale.
+
+### Frontend
+
+Depuis `front`, exécuter les tests unitaires avec couverture :
+
+```shell
+npm run test:coverage -- --runInBand
+```
+
+Jest vérifie actuellement le seuil global de 80 % des instructions. Le rapport
+affiche aussi les branches, fonctions et lignes ; il se trouve dans
+`front/coverage/jest/` (rapport HTML :
+`front/coverage/jest/lcov-report/index.html`).
+
+Pour générer le rapport de couverture E2E, exécuter d'abord `npm run e2e:ci`,
+puis :
+
+```shell
+npm run e2e:coverage
+```
+
+Le rapport HTML E2E est généré dans `front/coverage/index.html`.
+
+### Backend
+
+Depuis `back`, exécuter `mvn test` pour générer le rapport des tests unitaires,
+ou `mvn verify` pour inclure les tests d'intégration :
+
+```shell
+mvn verify
+```
+
+Le rapport JaCoCo HTML est généré dans `back/target/site/jacoco/index.html` et
+le rapport XML dans `back/target/site/jacoco/jacoco.xml`. Il présente notamment
+les instructions, branches, lignes, complexité, méthodes et classes.
+
+La configuration JaCoCo vérifie actuellement un minimum de 90 % de lignes par
+package. Les autres indicateurs sont visibles dans le rapport : vérifier qu'ils
+atteignent eux aussi au moins 80 %.
 
 ## Ressources
 
-
-### Collection Postman
-
-Importez la collection Postman
-
-> postman/yoga.postman_collection.json
-
-La documentation de Postman se trouve ici :
-
-https://learning.postman.com/docs/getting-started/importing-and-exporting-data/#importing-data-into-postman
+- Collection Postman : `back/postman/yoga.postman_collection.json`
+- Captures d'écran de configuration MySQL : `back/pictures/`

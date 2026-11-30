@@ -1,58 +1,86 @@
 package com.openclassrooms.starterjwt.services;
 
+import com.openclassrooms.starterjwt.dto.SessionDto;
 import com.openclassrooms.starterjwt.exception.BadRequestException;
-import com.openclassrooms.starterjwt.exception.NotFoundException;
+import com.openclassrooms.starterjwt.mapper.SessionMapper;
 import com.openclassrooms.starterjwt.models.Session;
 import com.openclassrooms.starterjwt.models.User;
 import com.openclassrooms.starterjwt.repository.SessionRepository;
-import com.openclassrooms.starterjwt.repository.UserRepository;
+import jakarta.persistence.EntityNotFoundException;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
+@RequiredArgsConstructor
 public class SessionService {
     private final SessionRepository sessionRepository;
+    private final TeacherService teacherService;
+    private final UserService userService;
+    private final SessionMapper sessionMapper;
 
-    private final UserRepository userRepository;
-
-    public SessionService(SessionRepository sessionRepository, UserRepository userRepository) {
-        this.sessionRepository = sessionRepository;
-        this.userRepository = userRepository;
+    public int add(int a, int b) {
+        return a + b;
     }
 
-    public Session create(Session session) {
-        return this.sessionRepository.save(session);
+    @Transactional
+    public SessionDto create(SessionDto sessionDto) {
+        Session session = this.sessionMapper.toEntity(sessionDto);
+        attachRelations(session, sessionDto.getTeacher_id(), sessionDto.getUsers());
+
+        Session savedSession = this.sessionRepository.save(session);
+        return this.sessionMapper.toDto(savedSession);
+    }
+
+    @Transactional
+    public SessionDto update(Long id, SessionDto sessionDto) {
+        if (!sessionRepository.existsById(id)) {
+            throw new EntityNotFoundException("This session doesn't exist");
+        }
+
+        Session session = this.sessionMapper.toEntity(sessionDto);
+
+        session.setId(id);
+        attachRelations(session, sessionDto.getTeacher_id(), sessionDto.getUsers());
+
+        Session savedSession = this.sessionRepository.save(session);
+        return this.sessionMapper.toDto(savedSession);
     }
 
     public void delete(Long id) {
+        if (!this.sessionRepository.existsById(id)) {
+            throw new EntityNotFoundException("This session doesn't exist");
+        }
+
         this.sessionRepository.deleteById(id);
     }
 
-    public List<Session> findAll() {
-        return this.sessionRepository.findAll();
+    public List<SessionDto> findAll() {
+        List<Session> sessions = this.sessionRepository.findAll();
+        return sessionMapper.toDto(sessions);
     }
 
-    public Session getById(Long id) {
-        return this.sessionRepository.findById(id).orElse(null);
+    public SessionDto getById(Long id) {
+        Session session = this.sessionRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("No " +
+                "session found " +
+                "for the id"));
+
+        return this.sessionMapper.toDto(session);
     }
 
-    public Session update(Long id, Session session) {
-        session.setId(id);
-        return this.sessionRepository.save(session);
-    }
+    public void participate(Long id) {
+        User user = this.userService.me();
+        Session session = this.sessionRepository.findById(id).orElseThrow(
+                () -> new EntityNotFoundException("No Session" +
+                        " found for this id"));
 
-    public void participate(Long id, Long userId) {
-        Session session = this.sessionRepository.findById(id).orElse(null);
-        User user = this.userRepository.findById(userId).orElse(null);
-        if (session == null || user == null) {
-            throw new NotFoundException();
-        }
-
-        boolean alreadyParticipate = session.getUsers().stream().anyMatch(o -> o.getId().equals(userId));
+        boolean alreadyParticipate = session.getUsers().stream().anyMatch(u -> u.getId().equals(user.getId()));
         if (alreadyParticipate) {
-            throw new BadRequestException();
+            throw new BadRequestException("This user is already register for this session");
         }
 
         session.getUsers().add(user);
@@ -60,19 +88,27 @@ public class SessionService {
         this.sessionRepository.save(session);
     }
 
-    public void noLongerParticipate(Long id, Long userId) {
-        Session session = this.sessionRepository.findById(id).orElse(null);
-        if (session == null) {
-            throw new NotFoundException();
-        }
+    public void noLongerParticipate(Long id) {
+        User user = this.userService.me();
+        Session session = this.sessionRepository.findById(id).orElseThrow(
+                () -> new EntityNotFoundException("No Session" +
+                        " found for this id"));
 
-        boolean alreadyParticipate = session.getUsers().stream().anyMatch(o -> o.getId().equals(userId));
+        boolean alreadyParticipate = session.getUsers().stream().anyMatch(u -> u.getId().equals(user.getId()));
         if (!alreadyParticipate) {
             throw new BadRequestException();
         }
 
-        session.setUsers(session.getUsers().stream().filter(user -> !user.getId().equals(userId)).collect(Collectors.toList()));
+        session.setUsers(
+                session.getUsers().stream().filter(u -> !u.getId().equals(user.getId())).collect(Collectors.toList()));
 
         this.sessionRepository.save(session);
+    }
+
+    private void attachRelations(Session session, Long teacherId, List<Long> userIds) {
+        session.setTeacher(teacherId == null ? null : teacherService.findEntityById(teacherId));
+        session.setUsers(userIds == null
+                ? new ArrayList<>()
+                : userService.findAllById(userIds));
     }
 }

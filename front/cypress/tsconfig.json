@@ -1,9 +1,11 @@
 {
   "extends": "../tsconfig.json",
   "compilerOptions": {
-    "isolatedModules": false
+    "isolatedModules": false,
+    "target": "es6",
+    "lib": ["es6", "dom"],
+    "types": ["cypress", "node"]
   },
-  "include": [
-    "../node_modules/cypress"
-  ]
+  "include": ["**/*.ts"],
+  "exclude": []
 }
